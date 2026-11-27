@@ -77,8 +77,12 @@ def hot_search(query, shorts, pages=5):
 
 
 def hot_videos(shorts):
+    return hot_videos_q(HOT_QUERIES, shorts)
+
+
+def hot_videos_q(queries, shorts=False):
     with ThreadPoolExecutor(max_workers=6) as pool:
-        chunks = pool.map(lambda q: hot_search(q, shorts), HOT_QUERIES)
+        chunks = pool.map(lambda q: hot_search(q, shorts), queries)
     merged, seen = [], set()
     for chunk in chunks:
         for v in chunk:
@@ -88,6 +92,55 @@ def hot_videos(shorts):
     merged = hot_filter(merged)
     merged.sort(key=lambda v: v["views"], reverse=True)
     return merged
+
+
+VIRAL_NAME = "😂 바이럴·밈 3일·20만+"
+VIRAL_QUERIES = ["밈", "요즘 유행", "챌린지", "웃긴 영상", "직장인 공감", "회사 공감", "상황극",
+                 "유행어", "편의점 신상", "커플 공감", "요즘 애들", "현실 고증"]
+SHORTS_CHANNELS_FILE = os.path.join(BASE_DIR, "shorts_channels.json")
+
+
+def channel_shorts(cid):
+    """채널의 쇼츠만 모은 공개 RSS(UUSH 재생목록) → 최근 15개 (조회수·게시일 포함)."""
+    try:
+        _, body = http_get("https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH" + cid[2:], timeout=12)
+        root = ET.fromstring(body)
+    except Exception:
+        return []
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    now = time.time()
+    out = []
+    for e in root.findall("a:entry", ns):
+        vid = e.findtext("yt:videoId", "", ns)
+        pub = e.findtext("a:published", "", ns)
+        try:
+            ts = datetime.datetime.fromisoformat(pub).timestamp()
+        except ValueError:
+            continue
+        stat = e.find("m:group/m:community/m:statistics", ns)
+        views = int(stat.get("views", 0)) if stat is not None else 0
+        hours = (now - ts) / 3600
+        out.append({
+            "id": vid, "title": e.findtext("m:group/m:title", "", ns) or e.findtext("a:title", "", ns),
+            "channel": e.findtext("a:author/a:name", "", ns), "views": views,
+            "viewsText": "조회수 {:,}회".format(views), "length": "",
+            "published": ("%d시간 전" % hours) if hours < 24 else ("%d일 전" % (hours // 24)),
+            "thumbnail": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid,
+        })
+    return out
+
+
+def channel_hot(group):
+    try:
+        chans = [c["id"] for c in json.load(open(SHORTS_CHANNELS_FILE, encoding="utf-8")).get(group, []) if isinstance(c, dict)]
+    except (OSError, ValueError):
+        chans = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        vids = [v for chunk in pool.map(channel_shorts, chans) for v in chunk]
+    vids = hot_filter(vids)
+    vids.sort(key=lambda v: v["views"], reverse=True)
+    return vids
 
 
 def hot_filter(vids):
@@ -107,6 +160,7 @@ def hot_filter(vids):
 
 CATEGORIES = {  # 쏘랑컴퍼니(@ssorang.trip) 여행 분야로 변경 2026-11-27
     HOT_NAME: "여행",
+    VIRAL_NAME: "밈",
     "국내여행": "국내여행 코스",
     "근교·당일치기": "서울 근교 당일치기 여행",
     "주말·연차여행": "연차 여행 1박2일",
@@ -328,8 +382,11 @@ def merge_yt_searches(queries, period, shorts):
 
 def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bool = False, query: str = ""):
     def fetch():
-        if category == HOT_NAME and not query:
-            return hot_videos(shorts)
+        if category in (HOT_NAME, VIRAL_NAME) and not query:
+            group = "travel" if category == HOT_NAME else "viral"
+            if shorts:
+                return channel_hot(group)  # 쇼츠: 채널 목록 RSS 방식
+            return hot_videos(False) if group == "travel" else hot_videos_q(VIRAL_QUERIES)
         if query:
             queries = [query]
         elif category == "전체":
@@ -342,7 +399,7 @@ def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bo
         if enrich:
             enrich_likes(vids)
         return vids
-    hot = category == HOT_NAME and not query
+    hot = category in (HOT_NAME, VIRAL_NAME) and not query
     return cached(("yt", query or category, "week" if hot else period, shorts, enrich), force, fetch)
 
 

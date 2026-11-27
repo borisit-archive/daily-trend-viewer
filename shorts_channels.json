@@ -1,0 +1,229 @@
+{
+ "_설명": "쏘랑컴퍼니 쇼츠 채널 목록. travel=여행 쇼츠, viral=바이럴·밈. 채널 추가는 id(UC로 시작)와 name 넣기. 2026-11-27 자동 수집 후 사장님 회사(마비서)가 여행 아닌 채널 정리",
+ "travel": [
+  {
+   "id": "UCxgeEPgtd5Aw7HgoEUXCauA",
+   "name": "꾸준 kkujun",
+   "hits": 13,
+   "best": 5885391
+  },
+  {
+   "id": "UCmva1CD0owDo2nul7CJT_Sw",
+   "name": "때때때 TTT",
+   "hits": 11,
+   "best": 3747331
+  },
+  {
+   "id": "UCtkO3Stab5a1ujE1dObRKrQ",
+   "name": "진짜하늬 Real Hanie",
+   "hits": 8,
+   "best": 1628334
+  },
+  {
+   "id": "UC0z_Ww3eb75LkHsRRZnoa_w",
+   "name": "긍정맨",
+   "hits": 7,
+   "best": 1649987
+  },
+  {
+   "id": "UCldwUablgk8KPcFPQlKnB-w",
+   "name": "또 떠나는 남자 ddoddunam",
+   "hits": 7,
+   "best": 484530
+  },
+  {
+   "id": "UChFf1JrHBdsy3LS3m9cX89Q",
+   "name": "시도 sido",
+   "hits": 6,
+   "best": 1081030
+  },
+  {
+   "id": "UCfFxcJWFHcisvS946HhSaJw",
+   "name": "거누파파네 Dog family",
+   "hits": 6,
+   "best": 694922
+  },
+  {
+   "id": "UC4zNtKX3XTplYQWNFPorvXQ",
+   "name": "Kirin Camp",
+   "hits": 5,
+   "best": 11940476
+  },
+  {
+   "id": "UCg--FZ6wRtwu3f-8uRLCfOg",
+   "name": "박엥겍 ParkEngKeck",
+   "hits": 5,
+   "best": 1404812
+  },
+  {
+   "id": "UCxU8QX7IRRIW0VLuoWWoxbw",
+   "name": "여행가 제이 [Traveler JAY]",
+   "hits": 5,
+   "best": 1013752
+  },
+  {
+   "id": "UC4VoaWbC9pYxGCawDknpSXQ",
+   "name": "RYUCAMP",
+   "hits": 4,
+   "best": 5855633
+  },
+  {
+   "id": "UClRNDVO8093rmRTtLe4GEPw",
+   "name": "곽튜브",
+   "hits": 4,
+   "best": 2391872
+  },
+  {
+   "id": "UC3xY1G6vk1UHUneP-IIhhcg",
+   "name": "세계는요지경 YOZIGYEONG",
+   "hits": 4,
+   "best": 1938949
+  },
+  {
+   "id": "UCzhiEBaGQLmL4zC7xgG0eQw",
+   "name": "연국의 내일 Plan B Yeonguk",
+   "hits": 4,
+   "best": 1159646
+  },
+  {
+   "id": "UCs0T96Tx2oPuGjRXs7h8OAA",
+   "name": "UNI CAMP",
+   "hits": 4,
+   "best": 1025281
+  },
+  {
+   "id": "UCisYbbOKLN32oQ-lLJcBabA",
+   "name": "나강 NAkANG",
+   "hits": 4,
+   "best": 996647
+  },
+  {
+   "id": "UCDOgMBIqlZRyyImVB5U3ZMQ",
+   "name": "지방쿸",
+   "hits": 4,
+   "best": 859041
+  },
+  {
+   "id": "UCRykAtJOBcxnAJHmSVZhomw",
+   "name": "보따",
+   "hits": 4,
+   "best": 845052
+  },
+  {
+   "id": "UCkh6TlSape86-iHiehXvsmA",
+   "name": "yoovlog",
+   "hits": 4,
+   "best": 585797
+  },
+  {
+   "id": "UCpI2EG2cSDzov_OeJp9bR3g",
+   "name": "김제법",
+   "hits": 4,
+   "best": 412159
+  },
+  {
+   "id": "UCmJEpV4hLzGWLU5rrdOHMhQ",
+   "name": "더들리",
+   "hits": 3,
+   "best": 2436588
+  },
+  {
+   "id": "UCeIY89g3KZ6e0HinaOiMHcg",
+   "name": "걷는 여행 Walk Travel",
+   "hits": 3,
+   "best": 1479205
+  }
+ ],
+ "viral": [
+  {
+   "id": "UCa8CM5nI751GeIKSCAnLutQ",
+   "name": "아우리",
+   "hits": 2,
+   "best": 3834044
+  },
+  {
+   "id": "UCByE70Q6dS5s3aoPjppuU6Q",
+   "name": "SOEUN 배우연구소 🎬",
+   "hits": 2,
+   "best": 3122721
+  },
+  {
+   "id": "UCNzcxCN_Hh_lu5RCSFXKgGQ",
+   "name": "김블루",
+   "hits": 2,
+   "best": 2720024
+  },
+  {
+   "id": "UCzcNOovuwbJoCxDhQ3s5bpQ",
+   "name": "랭킹땅콩",
+   "hits": 2,
+   "best": 2343130
+  },
+  {
+   "id": "UC3-9Ul8LOKJzQMdo1nFb_sQ",
+   "name": "강석주",
+   "hits": 2,
+   "best": 2145870
+  },
+  {
+   "id": "UCu123u-NA9v_vjwrIM8JhFg",
+   "name": "요즘밈",
+   "hits": 2,
+   "best": 1958441
+  },
+  {
+   "id": "UCInT34AJQaNyQ1V1PTEpv7w",
+   "name": "HOWCOW uuu",
+   "hits": 1,
+   "best": 5954791
+  },
+  {
+   "id": "UCWYPfx85WXoFtDO9jUfDm5Q",
+   "name": "돼지감자",
+   "hits": 1,
+   "best": 4340542
+  },
+  {
+   "id": "UCy-R_WjKZMLQeoz5D_dtXDA",
+   "name": "PPAM Music Lab (빰뮤직)",
+   "hits": 1,
+   "best": 561200
+  },
+  {
+   "id": "UCQQqlixt1AjpyIJwtybaiSA",
+   "name": "까엉까엉이",
+   "hits": 1,
+   "best": 373617
+  },
+  {
+   "id": "UC9sWXYfsfyG1A9oNGIe1Gjw",
+   "name": "스튜디오슬램",
+   "hits": 9,
+   "best": 1502883
+  },
+  {
+   "id": "UCQ2O-iftmnlfrBuNsUUTofQ",
+   "name": "채널십오야",
+   "hits": 7,
+   "best": 2622830
+  },
+  {
+   "id": "UCpcD2T7V2TTzaT4ZMQEOm1w",
+   "name": "웃다가!",
+   "hits": 5,
+   "best": 717746
+  },
+  {
+   "id": "UCK3p1wDoQYOkxi414EvBlLw",
+   "name": "하하 PD HAHA PD",
+   "hits": 3,
+   "best": 1723978
+  },
+  {
+   "id": "UCw-kXdzxMdMdLNI0ZlFFbmA",
+   "name": "오늘의 주우재",
+   "hits": 3,
+   "best": 953688
+  }
+ ]
+}
