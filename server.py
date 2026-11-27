@@ -64,8 +64,8 @@ PERIOD_EXCLUDE = {
 IG_APP_ID = "936619743392459"  # instagram.com 웹이 쓰는 공개 앱 ID
 ACCOUNTS_FILE = os.path.join(BASE_DIR, "reels_accounts.json")
 DEFAULT_IG_ACCOUNTS = [
-    "openai", "runwayapp", "pika_labs", "lumalabsai", "midjourney",
-    "klingai_official", "heygen_official", "higgsfield.ai", "googledeepmind",
+    "roun.life", "mangu_travel", "muk_tteul", "kim_3soon_", "dreamooong",
+    "everymoment_writer", "yoonzzi.trip", "rorocouple_trip", "tturaveller", "ddoks00nie",
 ]
 
 # ---------------------------------------------------------------- X (트위터)
