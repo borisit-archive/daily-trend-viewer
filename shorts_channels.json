@@ -2,6 +2,26 @@
  "_설명": "쏘랑컴퍼니 쇼츠 채널 목록. travel=여행 쇼츠, viral=바이럴·밈. 채널 추가는 id(UC로 시작)와 name 넣기. 2026-11-27 자동 수집 후 사장님 회사(마비서)가 여행 아닌 채널 정리",
  "travel": [
   {
+   "id": "UCchu6XLsbV9PISj5b7XArQA",
+   "name": "시칠리안 SICILIAN",
+   "pick": "사장님 픽 2026-11-27"
+  },
+  {
+   "id": "UCag-vLxfCjAUNebW9gA0yRg",
+   "name": "Joe튜브",
+   "pick": "사장님 픽 2026-11-27"
+  },
+  {
+   "id": "UC9lvAaNolKlm-uTNqvZYi4A",
+   "name": "여단오_yeodano",
+   "pick": "사장님 픽 2026-11-27"
+  },
+  {
+   "id": "UCI3-5FX4IrRyniAiUnK1BWQ",
+   "name": "Leeby리비",
+   "pick": "사장님 픽 2026-11-27"
+  },
+  {
    "id": "UCxgeEPgtd5Aw7HgoEUXCauA",
    "name": "꾸준 kkujun",
    "hits": 13,
