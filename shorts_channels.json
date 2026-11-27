@@ -1,5 +1,5 @@
 {
- "_설명": "쏘랑컴퍼니 쇼츠 채널 목록. travel=여행 쇼츠, viral=바이럴·밈. 채널 추가는 id(UC로 시작)와 name 넣기. 2026-11-27 자동 수집 후 사장님 회사(마비서)가 여행 아닌 채널 정리",
+ "_설명": "쏘랑컴퍼니 쇼츠 채널 목록. travel=여행 쇼츠, viral=바이럴·밈. 채널 추가는 id(UC로 시작)와 name 넣기. 2026-11-27 자동 수집 후 사장님 회사(마비서)가 여행 아닌 채널 정리 · pick=사장님이 좋아하는 롱폼 유튜버(⭐ 칸: 평소 대비 배수로 터진 롱폼 → 숏폼 변환 재료)",
  "travel": [
   {
    "id": "UCchu6XLsbV9PISj5b7XArQA",
@@ -244,6 +244,24 @@
    "name": "오늘의 주우재",
    "hits": 3,
    "best": 953688
+  }
+ ],
+ "pick": [
+  {
+   "id": "UCI3-5FX4IrRyniAiUnK1BWQ",
+   "name": "Leeby리비"
+  },
+  {
+   "id": "UC9lvAaNolKlm-uTNqvZYi4A",
+   "name": "여단오_yeodano"
+  },
+  {
+   "id": "UCag-vLxfCjAUNebW9gA0yRg",
+   "name": "Joe튜브"
+  },
+  {
+   "id": "UCchu6XLsbV9PISj5b7XArQA",
+   "name": "시칠리안 SICILIAN"
   }
  ]
 }

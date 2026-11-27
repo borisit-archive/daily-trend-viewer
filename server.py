@@ -100,10 +100,10 @@ VIRAL_QUERIES = ["밈", "요즘 유행", "챌린지", "웃긴 영상", "직장�
 SHORTS_CHANNELS_FILE = os.path.join(BASE_DIR, "shorts_channels.json")
 
 
-def channel_shorts(cid):
-    """채널의 쇼츠만 모은 공개 RSS(UUSH 재생목록) → 최근 15개 (조회수·게시일 포함)."""
+def channel_shorts(cid, prefix="UUSH"):
+    """채널의 쇼츠만 모은 공개 RSS(UUSH 재생목록) → 최근 15개 (조회수·게시일 포함). prefix=UULF 면 롱폼만."""
     try:
-        _, body = http_get("https://www.youtube.com/feeds/videos.xml?playlist_id=UUSH" + cid[2:], timeout=12)
+        _, body = http_get("https://www.youtube.com/feeds/videos.xml?playlist_id=" + prefix + cid[2:], timeout=12)
         root = ET.fromstring(body)
     except Exception:
         return []
@@ -143,6 +143,39 @@ def channel_hot(group):
     return vids
 
 
+PICK_NAME = "⭐ 사장님 픽 롱폼 배수"
+PICK_MIN_X = 1.5  # 채널 최근 롱폼 15개 중앙값 대비 이 배수 이상만
+
+
+def pick_long_one(cid):
+    vids = channel_shorts(cid, "UULF")
+    views = sorted(v["views"] for v in vids if v["views"])
+    if len(views) < 3:
+        return []
+    med = views[len(views) // 2]
+    out = []
+    for v in vids:
+        x = v["views"] / med if med else 0
+        if x >= PICK_MIN_X:
+            v = dict(v, multiple=round(x, 1), median=med)
+            v["title"] = "[%.1f배] %s" % (x, v["title"])
+            v["viewsText"] += " · 채널 평소 %s회" % format(med, ",")
+            out.append(v)
+    return out
+
+
+def pick_long():
+    """사장님 픽 채널(shorts_channels.json 'pick')의 최근 롱폼 중 평소보다 터진 것 → 숏폼 변환 재료."""
+    try:
+        chans = [c["id"] for c in json.load(open(SHORTS_CHANNELS_FILE, encoding="utf-8")).get("pick", []) if isinstance(c, dict)]
+    except (OSError, ValueError):
+        chans = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        vids = [v for chunk in pool.map(pick_long_one, chans) for v in chunk]
+    vids.sort(key=lambda v: v["multiple"], reverse=True)
+    return vids
+
+
 def hot_filter(vids):
     out = []
     for v in vids:
@@ -161,6 +194,7 @@ def hot_filter(vids):
 CATEGORIES = {  # 쏘랑컴퍼니(@ssorang.trip) 여행 분야로 변경 2026-11-27
     HOT_NAME: "여행",
     VIRAL_NAME: "밈",
+    PICK_NAME: "사장님 픽",
     "국내여행": "국내여행 코스",
     "근교·당일치기": "서울 근교 당일치기 여행",
     "주말·연차여행": "연차 여행 1박2일",
@@ -382,6 +416,8 @@ def merge_yt_searches(queries, period, shorts):
 
 def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bool = False, query: str = ""):
     def fetch():
+        if category == PICK_NAME and not query:
+            return pick_long()  # 쇼츠/롱폼 탭 상관없이 롱폼 배수 목록
         if category in (HOT_NAME, VIRAL_NAME) and not query:
             group = "travel" if category == HOT_NAME else "viral"
             if shorts:
@@ -399,7 +435,7 @@ def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bo
         if enrich:
             enrich_likes(vids)
         return vids
-    hot = category in (HOT_NAME, VIRAL_NAME) and not query
+    hot = category in (HOT_NAME, VIRAL_NAME, PICK_NAME) and not query
     return cached(("yt", query or category, "week" if hot else period, shorts, enrich), force, fetch)
 
 
