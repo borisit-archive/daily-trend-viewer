@@ -24,7 +24,7 @@ PAGES_BASE = os.environ.get("PAGES_BASE", "https://borisit-archive.github.io/dai
 
 # static_shim.js의 SLUG와 반드시 일치해야 합니다 (파일명에 쓸 영문 슬러그)
 CATEGORY_SLUGS = {
-    "전체": "all", "AI": "ai", "국내여행": "domestic", "근교·당일치기": "daytrip",
+    "전체": "all", "AI": "ai", "🔥 3일·20만+": "hot", "국내여행": "domestic", "근교·당일치기": "daytrip",
     "주말·연차여행": "weekend", "호캉스·숙소": "hotel", "일본여행": "japan",
     "동남아·해외": "abroad", "경비·가성비": "budget", "여행 맛집": "food", "여행 꿀팁": "tips",
 }

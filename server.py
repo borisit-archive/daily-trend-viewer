@@ -35,7 +35,78 @@ IMG_CACHE_MAX = 600
 
 # ---------------------------------------------------------------- 유튜브
 # 카테고리 → 유튜브 검색어 매핑
+# 쏘랑컴퍼니: 최근 3일 · 20만 뷰 이상 여행 영상만 모아 보는 특별 칸 (2026-11-27)
+HOT_NAME = "🔥 3일·20만+"
+HOT_QUERIES = ["여행", "여행 브이로그", "국내여행", "해외여행", "일본 여행", "호캉스",
+               "여행 꿀팁", "제주 여행", "여행 맛집", "당일치기 여행", "여행 코스", "숙소 추천"]
+HOT_MIN_VIEWS = 200000
+HOT_DAYS = 3
+HOT_EXCLUDE = re.compile(r"뉴스|NEWS|MBC|KBS|SBS|JTBC|YTN|KNN|MBN|채널A|TV조선|연합|지금이|메가세일|LIVE|라이브", re.I)
+
+
+def _len_sec(t):
+    try:
+        parts = [int(x) for x in (t or "").split(":")]
+    except ValueError:
+        return 0
+    sec = 0
+    for x in parts:
+        sec = sec * 60 + x
+    return sec
+
+
+def hot_search(query, shorts, pages=5):
+    """필터 걸린 첫 페이지 + 이어지는 페이지까지 넓게 모읍니다 (이어지는 페이지는 필터가 풀려서 아래에서 다시 거름)."""
+    ctx = {"client": {"clientName": "WEB", "clientVersion": "2.20250624.01.00", "hl": "ko", "gl": "KR"}}
+    out = []
+    try:
+        d = http_json("https://www.youtube.com/youtubei/v1/search",
+                      {"context": ctx, "query": query, "params": build_search_params("week", shorts)})
+        extract_videos(d, out)
+        for _ in range(pages - 1):
+            m = re.search(r'"continuationCommand":\s*\{"token":\s*"([^"]+)"', json.dumps(d))
+            if not m:
+                break
+            d = http_json("https://www.youtube.com/youtubei/v1/search", {"context": ctx, "continuation": m.group(1)})
+            extract_videos(d, out)
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        pass
+    if shorts:
+        out = [v for v in out if 0 < _len_sec(v.get("length")) <= 180]
+    return out
+
+
+def hot_videos(shorts):
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        chunks = pool.map(lambda q: hot_search(q, shorts), HOT_QUERIES)
+    merged, seen = [], set()
+    for chunk in chunks:
+        for v in chunk:
+            if v["id"] and v["id"] not in seen:
+                seen.add(v["id"])
+                merged.append(v)
+    merged = hot_filter(merged)
+    merged.sort(key=lambda v: v["views"], reverse=True)
+    return merged
+
+
+def hot_filter(vids):
+    out = []
+    for v in vids:
+        pub = v.get("published", "")
+        if "스트리밍" in pub:
+            continue
+        m = re.search(r"(\d+)일 전", pub)
+        recent = bool(re.search(r"(분|시간) 전", pub)) or (m is not None and int(m.group(1)) <= HOT_DAYS)
+        text = v.get("title", "") + " " + v.get("channel", "")
+        if (recent and v.get("views", 0) >= HOT_MIN_VIEWS and re.search(r"[가-힣]", v.get("title", ""))
+                and not HOT_EXCLUDE.search(text)):
+            out.append(v)
+    return out
+
+
 CATEGORIES = {  # 쏘랑컴퍼니(@ssorang.trip) 여행 분야로 변경 2026-11-27
+    HOT_NAME: "여행",
     "국내여행": "국내여행 코스",
     "근교·당일치기": "서울 근교 당일치기 여행",
     "주말·연차여행": "연차 여행 1박2일",
@@ -257,6 +328,8 @@ def merge_yt_searches(queries, period, shorts):
 
 def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bool = False, query: str = ""):
     def fetch():
+        if category == HOT_NAME and not query:
+            return hot_videos(shorts)
         if query:
             queries = [query]
         elif category == "전체":
@@ -269,7 +342,8 @@ def get_videos(category: str, period: str, shorts: bool, force: bool, enrich: bo
         if enrich:
             enrich_likes(vids)
         return vids
-    return cached(("yt", query or category, period, shorts, enrich), force, fetch)
+    hot = category == HOT_NAME and not query
+    return cached(("yt", query or category, "week" if hot else period, shorts, enrich), force, fetch)
 
 
 # ================================================================ 인스타그램 릴스
