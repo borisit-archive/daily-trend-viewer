@@ -458,7 +458,7 @@ function timeAgo(ts) {
 
 /* ---------- 인스타 릴스 탭 ---------- */
 let reelsData = [];
-const reelsState = { sort: 'likes' };  // likes | comments | views (미러 소스라 조회수는 없음)
+const reelsState = { sort: 'views' };  // likes | comments | views (미러 소스라 조회수는 없음)
 async function loadReels(force = false) {
   const status = document.getElementById('reelsStatus');
   const grid = document.getElementById('reelsGrid');

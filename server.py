@@ -530,6 +530,11 @@ def get_reels(force: bool):
             results = pool.map(fetch_ig_reels, accounts)
         merged = [r for chunk in results for r in chunk]
         merged.sort(key=lambda r: (r["views"], r["likes"]), reverse=True)
+        if not merged:  # imginn 막힘 → 내장 브라우저로 갱신한 seed/reels.json 사용
+            try:
+                merged = json.load(open(os.path.join(BASE_DIR, "seed", "reels.json"), encoding="utf-8")).get("reels", [])
+            except (OSError, ValueError):
+                merged = []
         return merged
     reels, fetched_at = cached(("reels", tuple(accounts)), force, fetch)
     return reels, accounts, fetched_at
@@ -951,6 +956,14 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(BASE_DIR, "index.html"), "rb") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
             return
+
+        if parsed.path.startswith("/img/"):  # 내장 브라우저로 갱신한 릴스 썸네일 (seed/img)
+            fname = os.path.basename(parsed.path)
+            fp = os.path.join(BASE_DIR, "seed", "img", fname)
+            if os.path.isfile(fp):
+                with open(fp, "rb") as f:
+                    self._send(200, f.read(), "image/webp" if fname.endswith(".webp") else "image/jpeg")
+                return
 
         if parsed.path == "/api/videos":
             category = qs.get("category", ["전체"])[0]
